@@ -1,7 +1,7 @@
 @name rsc_community_edit/extras/rsc_simulation_hud
-@inputs HUD:wirelink DATA_OUT:table BOILER_DATA:table
+@inputs On HUD:wirelink DATA_OUT:table BOILER_DATA:table
 @outputs EGP_LOOKUP:table
-@persist EGP_LOOKUP:table ScreenMargin [ScrnW ScrnH] A
+@persist EGP_LOOKUP:table Scale ScreenMargin [ScrnW ScrnH] A Init
 @trigger
 
 if(first() | dupefinished()){
@@ -109,7 +109,7 @@ if(first() | dupefinished()){
             I++
         }
     }
-    debugInit(1)
+    #debugInit(1)
     
     
     function hudInit(IndexOffset){
@@ -119,7 +119,7 @@ if(first() | dupefinished()){
         X = ScrnW/2
         Y = ScrnH-(H/2)-ScreenMargin
         PAD = 0
-        
+        #[
         A++ #Main backing
         EGP_LOOKUP["hud_main",number] = A
         
@@ -135,14 +135,19 @@ if(first() | dupefinished()){
         
         A++
         HUD:egpLine(A,G_P + (vec2(0,G_S:x()*0.75)), G_P + vec2())
-        
+        ]#
     }
     
-    hudInit(A)
+    Init = 0
 }
 
 timer("think",1/10,0,function(){
-    
-    debugThink()
-    
+    if(On){
+        if(Init == 0){
+            debugInit(1)
+            Init = 1
+        }else{
+            debugThink()
+        }
+    }
 })

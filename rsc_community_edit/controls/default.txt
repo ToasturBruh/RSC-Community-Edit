@@ -22,8 +22,9 @@ Controls["DecreaseThrottle",string] = "a"
 Controls["IncreaseTrainBrake",string]    = "w !ALT"
 Controls["DecreaseTrainBrake",string]    = "s !ALT"
 
-Controls["IncreaseLocoBrake",string] = "r !ALT"
-Controls["DecreaseLocoBrake",string] = "f !ALT"
+Controls["IncreaseLocoBrake",string] = "r"
+Controls["DecreaseLocoBrake",string] = "f"
+Controls["ActuateLocoBrake",string] = "f !ALT"
 
 Controls["Sander",string] = "period" 
 
@@ -31,4 +32,4 @@ Controls["EmergencyBrake",string] = "b"
 
 Controls["HandBrake",string] = "h" 
 
-ControlVer = "1.0.0"
+ControlVer = "1.0.1"

@@ -43,7 +43,7 @@
 @persist WheelRPM MPH
 @persist PlugsMelted:string BoilerExplosion:string
 
-Name            = "S1a 0-8-0"
+Name            = "S1a 0-8-0" #The full legal
 Weight          = 247000 #Weight on DRIVING AXLES
 TE_Starting     = 63000 #or "maximum". Unsure? Use: https://www.steamlocomotive.com/misc/tractiveEffort.php
 FoA             = 4  #Factor of adhesion. (1/FoA)
@@ -63,9 +63,9 @@ CylinderCount   = 2  #High pressure cylinder count, do not include compounded cy
 CutoffMax = 0.85  
 CutoffMin = 0.15
 
-HeatingSurfaceArea  = 5100 #Sqft of heating surface area. Firebox AND tubes.
-EvaporativeSurface  = 0 #Firebox area exposed to water.
-SuperheaterSurface  = 0 #Tube surface area. (2*pi*r*h + 2*pi*r^2)*TubeCount
+HeatingSurfaceArea  = 5100 #Sqft of heating surface area. Firebox AND tubes. sqft
+EvaporativeSurface  = 0 #Firebox area exposed to water. sqft
+TubeSurfaceArea     = 0 #Tube surface area. (2*pi*r*h + 2*pi*r^2)*TubeCount
 IHP_Efficiency      = 2 #How many sqft of heating surface per indicated horsepower.
                         #2 with superheaters, 2.5 without. (roughly)
 
@@ -78,7 +78,7 @@ IHP_Efficiency      = 2 #How many sqft of heating surface per indicated horsepow
 PStages = table(
     table("env_embers_tiny","Black_100_Thin","Black_100_Medium","Black_100_Thick"),
     table("smoke_exhaust_01","Gray_100_Thin","Gray_100_Medium","Gray_100_Thick"),
-    table("clag_2stroke_2","White_100_Thin","White_100_Medium","White_100_Thick")
+    table("tst_steam_exh_white_0","tst_steam_exh_white_25","tst_steam_exh_white_50","tst_steam_exh_white_75","tst_steam_exh_white_100")
 )
 
 WhistleParticle = "White_100_Thin"
@@ -151,7 +151,7 @@ LoopThresholds = table( #RPM
 AmbientTemp = 70
     
 ShovelVolume = 0.125 #How much volume your shovel adds in cu/ft^3
-StokerRate = 10 #How many pounds of coal the stoker adds per second
+StokerRate = 10 #How many pounds of fuel the stoker adds per second, if you're using an oil fired locomotive this is your maximum flow in CFM.
 
 BoilerL = 270 #Boiler length
 BoilerD = 80 #Boiler diameter
@@ -220,3 +220,4 @@ SmokeBoxMass = SmokeBoxVolume * AirDensity
 
 #Config check
 ConfigVer = "1.1.0"
+
