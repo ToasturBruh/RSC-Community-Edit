@@ -1,4 +1,4 @@
-@name Westinghouse Steam Air Gauge 1
+@name rsc_community_edit/extras/westinghouse_steam_air_gauge_1
 @inputs On MainRes EqualRes
 @outputs 
 @persist MainRes1 EqualRes1
@@ -18,9 +18,9 @@ if(first() | dupefinished()){
     holoColor(A, vec4(255,255,255,255))
     holoModel(A, "models/toast/steam/steam_gauge_1.mdl")
     holoParent(A, entity())
-    holoEntity(A):setSubMaterial(3,GaugeMat)
-    holoEntity(A):setSubMaterial(1,"models/proppertextures/brass_new")
-    holoBodygroup(A,1,1)
+    holoEntity(A):setSubMaterial(0,GaugeMat)
+    holoEntity(A):setSubMaterial(2,"models/proppertextures/brass_new")
+    holoBodygroup(A,3,1)
     
     A = 2
     holoCreate(A, 

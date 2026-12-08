@@ -44,7 +44,7 @@
 @persist PlugsMelted:string BoilerExplosion:string
 
 Name            = "S1a 0-8-0" #The full legal
-Weight          = 247000 #Weight on DRIVING AXLES
+Weight          = 247000 #Weight on DRIVING AXLES in lbs
 TE_Starting     = 63000 #or "maximum". Unsure? Use: https://www.steamlocomotive.com/misc/tractiveEffort.php
 FoA             = 4  #Factor of adhesion. (1/FoA)
 Diameter        = 54 #Wheel DIAMETER, in inches.
@@ -64,8 +64,8 @@ CutoffMax = 0.85
 CutoffMin = 0.15
 
 HeatingSurfaceArea  = 5100 #Sqft of heating surface area. Firebox AND tubes. sqft
-EvaporativeSurface  = 0 #Firebox area exposed to water. sqft
-TubeSurfaceArea     = 0 #Tube surface area. (2*pi*r*h + 2*pi*r^2)*TubeCount
+#EvaporativeSurface  = 0 #Firebox area exposed to water. sqft
+#TubeSurfaceArea     = 0 #Tube surface area. (2*pi*r*h + 2*pi*r^2)*TubeCount
 IHP_Efficiency      = 2 #How many sqft of heating surface per indicated horsepower.
                         #2 with superheaters, 2.5 without. (roughly)
 
@@ -108,10 +108,10 @@ StokerLoop = "locnoisbygeordie/steam/misc/mech_stoker_loop.wav"
 BrakeScreech = "steam/wheels/brake_squeal_1_loop.wav"             #Brake Screech
 #AirBrakeApply = "trans_train_sounds/controls/kc92/6sl_service.wav"     #Sounds for Trainline Airbrakes
 #AirBrakeRelease = "trans_train_sounds/controls/kc92/6sl_release.wav"   
-LocoBrakeRelease = "loknoisbygeordie/steam/brakes/indy_brake_release.wav" #Locomotive brakes' apply sounds are very quiet so we just included a release.
-EmergencyBrakeSound = "trans_train_sounds/controls/aar/auto_lever_emergency.wav"  #The sound of the engineer shitting his pants
+#LocoBrakeRelease = "loknoisbygeordie/steam/brakes/indy_brake_release.wav" #Locomotive brakes' apply sounds are very quiet so we just included a release.
+#EmergencyBrakeSound = "trans_train_sounds/controls/aar/auto_lever_emergency.wav"  #The sound of the engineer shitting his pants
 CompressorOn = "/locnoisbygeordie/steam/misc/air_pump5_loop_slow.wav"
-CompressorOff = "/locnoisbygeordie/steam/misc/air_pump5_end_slow.wav"
+#CompressorOff = "/locnoisbygeordie/steam/misc/air_pump5_end_slow.wav"
 BoilerExplosion = "ambient/explosions/explode_2.wav"
 PlugsMelted = ""
 
@@ -156,7 +156,7 @@ StokerRate = 10 #How many pounds of fuel the stoker adds per second, if you're u
 BoilerL = 270 #Boiler length
 BoilerD = 80 #Boiler diameter
 BoilerR = BoilerD/2 #* Boiler radius
-FeedwaterHeater = 1 #Pre-heats the feed water being injected into the boiler.
+FeedwaterHeater = 0 #Pre-heats the feed water being injected into the boiler.
 SmokeBoxL = 50 #Length of smokebox. Used to calculate draft.
 SmokeBoxVolume = (_PI * (BoilerR^2) * SmokeBoxL)/1728 #* ft^3
 
@@ -175,7 +175,7 @@ BoilerUllage    = BoilerD - BoilerSound #Ullage is the height from water surface
 #SteamVolume = BoilerUllage
 
 GrateL = 100 #Length of grate
-GrateW = 100 #WiFiremanDth of grate
+GrateW = 100 #Width of grate
 FireboxH = 60 #Total height of the firebox from the grate to crown sheet
 
 DamperW = 18 #Width of the damper's enterance

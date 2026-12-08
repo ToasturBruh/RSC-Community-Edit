@@ -21,9 +21,9 @@ if(first() | dupefinished()){
     holoColor(A, vec4(255,255,255,255))
     holoModel(A, "models/toast/steam/steam_gauge_1.mdl")
     holoParent(A, entity())
-    holoEntity(A):setSubMaterial(3,GaugeMat)
-    holoEntity(A):setSubMaterial(1,"models/proppertextures/brass_new")
-    holoBodygroup(A,1,1)
+    holoEntity(A):setSubMaterial(0,GaugeMat)
+    holoEntity(A):setSubMaterial(2,"models/proppertextures/brass_new")
+    holoBodygroup(A,3,0)
     
     A = 2
     holoCreate(A, 

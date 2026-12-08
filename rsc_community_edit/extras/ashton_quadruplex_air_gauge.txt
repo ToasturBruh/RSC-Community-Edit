@@ -1,0 +1,80 @@
+@name rsc_community_edit/extras/ashton_quadruplex_air_gauge
+@inputs On BrakeCyl BrakePipe MainRes EqualRes
+@outputs 
+@persist BC_AngSmooth BP_AngSmooth MR_AngSmooth ER_AngSmooth
+@trigger none 
+@model models/toast/steam/ashton_quadruplex_air_1.mdl
+
+
+if(first() | dupefinished()){
+    Scale = 1
+    
+    #Brake Cyl
+    A = 1
+    holoCreate(A, 
+    entity():toWorld(vec(-2.51,0,-0.2)*Scale),
+    vec(1,1,1)*Scale,
+    entity():toWorld(ang(0,(-90-26),0)))
+    holoColor(A, vec4(200,0,0,255))
+    holoModel(A, "models/toast/steam/steam_needle_1.mdl")
+    holoParent(A, entity())
+    holoMaterial(A,"")
+    holoBodygroup(A,1,1)
+    
+    #Brake Pipe
+    A = 2
+    holoCreate(A, 
+    entity():toWorld(vec(-2.51,0,-0.18)*Scale),
+    vec(1,1,1)*Scale,
+    entity():toWorld(ang(0,-90-26,0)))
+    holoColor(A, vec4(36,36,36,255))
+    holoModel(A, "models/toast/steam/steam_needle_1.mdl")
+    holoParent(A, entity())
+    holoMaterial(A,"")
+    holoBodygroup(A,1,1)
+    
+    #Main Res
+    A = 3
+    holoCreate(A, 
+    entity():toWorld(vec(2.51,0,-0.2)*Scale),
+    vec(1,1,1)*Scale,
+    entity():toWorld(ang(0,-90+26,0)))
+    holoColor(A, vec4(200,0,0,255))
+    holoModel(A, "models/toast/steam/steam_needle_1.mdl")
+    holoParent(A, entity())
+    holoMaterial(A,"")
+    holoBodygroup(A,1,1)
+    
+    #Equal Res
+    A = 4
+    holoCreate(A, 
+    entity():toWorld(vec(2.51,0,-0.18)*Scale),
+    vec(1,1,1)*Scale,
+    entity():toWorld(ang(0,-90+26,0)))
+    holoColor(A, vec4(36,36,36,255))
+    holoModel(A, "models/toast/steam/steam_needle_1.mdl")
+    holoParent(A, entity())
+    holoMaterial(A,"")
+    holoBodygroup(A,1,1)
+}
+
+if(On){
+    timer("think",1/10,0,function(){
+        
+        local BC_Ang = lerp((-90-30),(-90-26)+236,clamp(BrakeCyl,3,200)/200)
+        BC_AngSmooth = BC_AngSmooth + (BC_Ang - BC_AngSmooth) / 4
+        holoAng(1,entity():toWorld(ang(0,BC_AngSmooth,0)))
+        
+        local BP_Ang = lerp((-90-30),(-90-26)+236,clamp(BrakePipe,3,200)/200)
+        BP_AngSmooth = BP_AngSmooth + (BP_Ang - BP_AngSmooth) / 4
+        holoAng(2,entity():toWorld(ang(0,BP_AngSmooth,0)))
+        
+        local MR_Ang = lerp((-90+30),(-90+26)-236,clamp(MainRes,3,200)/200)
+        MR_AngSmooth = MR_AngSmooth + (MR_Ang - MR_AngSmooth) / 4
+        holoAng(3,entity():toWorld(ang(0,MR_AngSmooth,0)))
+        
+        local EQ_Ang = lerp((-90+30),(-90+26)-236,clamp(EqualRes,3,200)/200)
+        ER_AngSmooth = ER_AngSmooth + (EQ_Ang - ER_AngSmooth) / 4
+        holoAng(4,entity():toWorld(ang(0,ER_AngSmooth,0)))
+    })
+}
